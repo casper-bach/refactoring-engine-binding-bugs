@@ -1,0 +1,31 @@
+bug_id,pass1_binding,pass1_subcategory,pass1_outcome,pass2_binding,pass2_subcategory,pass2_outcome
+Eclipse-bz#566982,no,,does not compile,no,,does not compile
+Eclipse-bz#41468,no,,does not compile,no,,does not compile
+Eclipse-bz#426963,yes,missing or wrong qualification/import,does not compile,yes,missing or wrong qualification/import,does not compile
+Eclipse-bz#352785,no,,crash/refuses,no,,crash/refuses
+Eclipse-bz#125326,no,,crash/refuses,no,,crash/refuses
+Eclipse-bz#295200,no,,unclear,no,,unclear
+Eclipse-bz#308147,no,,crash/refuses,no,,crash/refuses
+Eclipse-bz#149775,yes,missing or wrong qualification/import,"compiles, behaves differently",yes,missing or wrong qualification/import,"compiles, behaves differently"
+Eclipse-bz#96949,no,,unclear,no,,unclear
+Eclipse-bz#102018,no,,crash/refuses,no,,crash/refuses
+Eclipse-bz#97236,no,,unclear,no,,unclear
+Eclipse-bz#97507,no,,does not compile,no,,does not compile
+Eclipse-bz#90772,no,,crash/refuses,no,,crash/refuses
+JDT-gh#950,no,,crash/refuses,no,,crash/refuses
+JDT-gh#906,no,,unclear,no,,unclear
+JDT-gh#39,no,,crash/refuses,no,,"compiles, behaves differently"
+IDEA-105483,yes,name capture/shadowing/conflict,does not compile,yes,name capture/shadowing/conflict,does not compile
+IDEA-125141,no,,crash/refuses,no,,crash/refuses
+IDEA-104417,yes,name capture/shadowing/conflict,"compiles, behaves differently",yes,name capture/shadowing/conflict,"compiles, behaves differently"
+IDEA-109543,no,,does not compile,no,,does not compile
+IDEA-138895,yes,missing or wrong qualification/import,does not compile,yes,missing or wrong qualification/import,does not compile
+IDEA-93741,yes,missing or wrong qualification/import,does not compile,yes,missing or wrong qualification/import,does not compile
+IDEA-83713,yes,missing or wrong qualification/import,does not compile,yes,missing or wrong qualification/import,does not compile
+IDEA-147539,yes,missing or wrong qualification/import,does not compile,yes,missing or wrong qualification/import,does not compile
+IDEA-152105,no,,unclear,no,,unclear
+IDEA-87191,no,,does not compile,no,,does not compile
+IDEA-91126,yes,reference no longer resolves,does not compile,yes,reference no longer resolves,does not compile
+NB-gh#7297,no,,"compiles, behaves differently",no,,"compiles, behaves differently"
+NB-gh#7299,yes,name capture/shadowing/conflict,"compiles, behaves differently",yes,name capture/shadowing/conflict,"compiles, behaves differently"
+NB-gh#7310,yes,missing or wrong qualification/import,does not compile,yes,missing or wrong qualification/import,does not compile

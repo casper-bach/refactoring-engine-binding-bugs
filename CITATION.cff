@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this re-analysis, please cite it and the original study below."
+title: "Name binding in refactoring-engine bugs: a re-analysis of Wang et al. (TOSEM 2026)"
+type: dataset
+authors:
+  - family-names: "Bach"
+    given-names: "Casper"
+    affiliation: "FORM, University of Southern Denmark"
+    orcid: "https://orcid.org/0000-0003-0622-7639"
+version: "1.0.0"
+license: CC0-1.0
+date-released: "[YYYY-MM-DD]"
+repository-code: "https://github.com/casper-bach/refactoring-engine-binding-bugs"
+abstract: "Re-labels the 518 bugs of Wang et al. (TOSEM 2026) by whether they concern name binding. The classification was carried out by Claude Opus 5.5 under the direction of the author; see README.md and METHOD.md."
+references:
+  - type: article
+    title: "Towards Understanding Refactoring Engine Bugs"
+    authors:
+      - family-names: Wang
+        given-names: Haibo
+      - family-names: Xu
+        given-names: Zhuolin
+      - family-names: Zhang
+        given-names: Huaien
+      - family-names: Tsantalis
+        given-names: Nikolaos
+      - family-names: Tan
+        given-names: Shin Hwei
+    journal: "ACM Transactions on Software Engineering and Methodology"
+    volume: 35
+    issue: 5
+    year: 2026
