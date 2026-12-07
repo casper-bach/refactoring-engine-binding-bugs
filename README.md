@@ -120,7 +120,8 @@ idea-83831-rename-method            before: 1                     after: 2
 
 All 474 labels come from a single AI model (Claude Opus 5.5) in one session. What that means for the results:
 
-- **One coder, checked against itself.** The consistency check re-labelled 30 bugs with the same model in the same session, with its first labels still in its working context. Agreement was 30/30 for binding-related and 29/30 for outcome, but this shows the criteria were applied consistently. It is not inter-rater reliability. A second, independent coder would turn this into a measure of agreement; see [Contributing](#contributing).
+- **Consistent with itself.** The consistency check re-labelled 30 bugs with the same model in the same session, with its first labels still in its working context. Agreement was 30/30 for binding-related and 29/30 for outcome, but this shows the criteria were applied consistently. It is not inter-rater reliability.
+- **Checked blind on a sample.** A stratified random sample of 20 bugs was also classified by hand, without seeing the labels, and the differences were reconciled by re-reading the reports. Wherever both sides gave a definite verdict on whether a bug is binding-related, they agree: no bug is binding-related for one and not for the other. The only two differences are bugs one side marked "unclear". See [`METHOD.md`](METHOD.md) for details.
 - **AI models can misread code or reports, and can state errors confidently.** Every label therefore has a link and a one-sentence piece of evidence, so it can be checked against the original report in a minute or two.
 - **The numbers are reproducible, the judgements are not mechanical.** `scripts/summarize.py` recomputes every count from the CSV. Another coder applying the same criteria may disagree on borderline cases; [`METHOD.md`](METHOD.md) lists the known ones.
 
