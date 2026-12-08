@@ -65,7 +65,8 @@ This dimension runs across their root-cause categories rather than lining up wit
 | Bugs caused by name binding | **157 of 488 (32%)** |
 | …of which the output no longer compiles | 127 |
 | …of which the output **compiles and silently behaves differently** | **16** |
-| Bugs whose output is wrong code (does not compile, or compiles but behaves differently) | 279 of 488 |
+| …of which the engine crashes or refuses, the outcome is unclear, or the output behaves the same | 14 |
+| Bugs whose output is broken (broken means it does not compile, or compiles but behaves differently) | 279 of 488 |
 | …of which caused by binding (127 + 16) | **143 of 279 (51%)** |
 | Binding bugs found in every engine | Eclipse JDT 57, IntelliJ IDEA 74, NetBeans 26 |
 
