@@ -65,7 +65,8 @@ This dimension runs across their root-cause categories rather than lining up wit
 | Bugs caused by name binding | **157 of 488 (32%)** |
 | …of which the output no longer compiles | 127 |
 | …of which the output **compiles and silently behaves differently** | **16** |
-| Share of bugs that produce wrong code (does not compile, or behaves differently) caused by binding | **143 of 279 (51%)** |
+| Bugs whose output is wrong code (does not compile, or compiles but behaves differently) | 279 of 488 |
+| …of which caused by binding (127 + 16) | **143 of 279 (51%)** |
 | Binding bugs found in every engine | Eclipse JDT 57, IntelliJ IDEA 74, NetBeans 26 |
 
 Binding cuts across refactorings: move (42), rename (23), inline method (16), extract method (15), extract variable (10), pull up (8) and more.
