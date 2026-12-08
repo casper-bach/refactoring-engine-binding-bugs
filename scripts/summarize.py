@@ -86,7 +86,7 @@ def main():
     print(yes.refactoring_type.value_counts().head(6).to_string())
     print()
     wrong = readable[readable.outcome.isin(WRONG)]
-    print("Among bugs whose output is wrong code:")
+    print("Among bugs whose output is broken (does not compile, or compiles but behaves differently):")
     print(pd.crosstab(wrong.binding_related, wrong.outcome, margins=True).to_string())
     print()
     silent = wrong[wrong.outcome == "compiles, behaves differently"]

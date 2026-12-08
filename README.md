@@ -63,10 +63,10 @@ This dimension runs across their root-cause categories rather than lining up wit
 |---|---|
 | Bug reports we could read | **488** of 518 |
 | Bugs caused by name binding | **157 of 488 (32%)** |
-| …of which the output no longer compiles | 127 |
-| …of which the output **compiles and silently behaves differently** | **16** |
-| …of which the engine crashes or refuses, the outcome is unclear, or the output behaves the same | 14 |
-| Bugs whose output is broken (broken means it does not compile, or compiles but behaves differently) | 279 of 488 |
+| …of which the refactored program no longer compiles | 127 |
+| …of which the refactored program **compiles but silently behaves differently** | **16** |
+| …of which no broken program results: the engine crashes or refuses (4), the outcome is unclear (9), or the refactored program is correct but not what the refactoring should produce (1) | 14 |
+| Bugs that leave a broken program (one that does not compile, or compiles but behaves differently) | 279 of 488 |
 | …of which caused by binding (127 + 16) | **143 of 279 (51%)** |
 | Binding bugs found in every engine | Eclipse JDT 57, IntelliJ IDEA 74, NetBeans 26 |
 
@@ -76,7 +76,7 @@ Every bug whose output compiles and whose report gives enough code was run, and 
 
 ## What "binding went wrong" means
 
-A refactoring preserves binding if every name in the output refers to the same declaration as in the input, or to its intended renamed counterpart. The 157 bugs break this in seven ways:
+A refactoring gets binding right if every name in the output refers to the same declaration as in the input, or to its intended counterpart, and every reference it should update is updated. The 157 bugs get this wrong in seven ways:
 
 | Kind | Bugs | Example |
 |---|---|---|
@@ -88,7 +88,7 @@ A refactoring preserves binding if every name in the output refers to the same d
 | Overload resolution changed | 6 | `foo()` returns `'a'` as an `int`. Inlining it turns `goo(foo())` into `goo('a')`, which calls `goo(char)` instead of `goo(int)`. |
 | Other (the engine resolved a name wrongly) | 4 | Renaming one local class `Dummy` also renames a different local class with the same name. |
 
-Most of these fail loudly: when a reference no longer resolves, the compiler rejects the result. **Name capture is the silent kind.** It accounts for 11 of the 16 binding bugs whose output compiles but behaves differently, because the name still resolves, just to the wrong declaration.
+Most of these fail loudly: when a reference no longer resolves, the compiler rejects the result. **Name capture is the silent kind.** It accounts for 11 of the 16 binding bugs whose output compiles but behaves differently, because the name still resolves, just to the wrong declaration. One bug, Eclipse 77438, is neither loud nor silent: a reference to a pulled-up field is left as `A.VALUE` instead of `Super.VALUE`. The program is correct, since `A` inherits the field, but it is not what Pull Up should produce.
 
 ## Running the bugs and comparing bindings
 
@@ -99,7 +99,7 @@ Running a program shows *that* its behaviour changed, not *which* name caused it
 | Bugs whose output was labelled as compiling | Bugs | What the binding diff finds |
 |---|---|---|
 | Binding-related, behaves differently | 16 | The change the bug is about, in every one, and nothing else |
-| Binding-related, behaves the same (Eclipse 77438) | 1 | No change: the old qualifier `A.VALUE` still reaches the moved field |
+| Binding-related, correct but not as specified (Eclipse 77438) | 1 | No change: `A.VALUE` still reaches the moved field, though Pull Up should have written `Super.VALUE` |
 | Not binding-related | 16 | No change in any |
 | Output turned out not to compile | 4 | Not run; relabelled "does not compile" |
 | Not enough code in the report | 8 | Not run |

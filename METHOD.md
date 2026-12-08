@@ -24,8 +24,8 @@ Unreadable rows are marked `unreachable` and left out of all percentages. Labels
 7. **Outcome checks.** For the 34 binding bugs whose outcome was "compiles, behaves differently" or "unclear", the report's code was compiled and run where possible, or the screenshot of NetBeans's output was read (issues 7295, 7299, 7300, 7301). Labels changed for 11 bugs:
    - 8 from "unclear" to "does not compile": IDEA-126312, 127411, 152098, 87543, and NetBeans 7295, 7300, 7302, 7303. In 7295 and 7300 the screenshots show an invalid qualifier, so their subcategory became "missing or wrong qualification/import".
    - IDEA-97777 to "compiles, behaves differently": a call reaches a different overload.
-   - Eclipse 77438 to "compiles, behaves the same": the stale qualifier still reaches the same field.
-   - Eclipse 393932 to not binding-related: its "bogus" import names the class that was already meant.
+   - Eclipse 77438 to "compiles, behaves the same": the stale qualifier still reaches the same field, so the output is correct, but not what Pull Up should produce.
+   - Eclipse 393932 to not binding-related: its "bogus" import names the class that was already meant; it is an unnecessary edit, not a reference left un-updated.
 
    Nine outcomes stay unclear, seven of them engine-side problems. The `checked` column says how each outcome was confirmed; earlier labels are in the repository's history.
 8. **NetBeans Bugzilla.** The archive admits only logged-in users and turns away automated readers. 6 reports were read from a page the repository's author saved while logged in. 8 were read from search-engine copies, through a web-fetch tool that returns a summary rather than the full text (it was asked to quote code where code mattered). The other 29 stay `unreachable`. Of the 14, 10 are binding-related (9 do not compile; NetBeans 235564 behaves differently and has an example). The `text_source` column gives each row's source.
@@ -49,7 +49,9 @@ Unreadable rows are marked `unreachable` and left out of all percentages. Labels
    pattern or local variable now out of scope, a type or member referenced from a place where it cannot be named);
 3. made a name ambiguous or doubly declared in one scope ("already defined", duplicate class, conflicting method);
 4. should have changed a reference's spelling, qualification or import and did not (missing/wrong qualifier, missing,
-   wrong or leftover import, a fully qualified name not updated, a static import not updated);
+   wrong or leftover import, a fully qualified name not updated, a static import not updated), even where the old spelling
+   still reaches the same declaration: the output is then correct, but not what the refactoring should produce (Eclipse
+   77438). Adding a needless qualifier or import is an unnecessary edit, not this;
 5. made a referenced member inaccessible from where it is now used (private/protected/package access across classes or
    packages), which is a failure of the name to resolve to an accessible declaration;
 6. the engine itself resolved a name to the wrong declaration, so it changed the wrong references or missed some
@@ -82,8 +84,8 @@ If two apply, the one closest to the cause stated in the report wins.
 - `compiles, behaves differently`: the report says or shows the output compiles but its behaviour (output, which method
   runs, which variable is written) differs. If the report says "behaviour change" but the code shown could not compile,
   use `unclear` and note it.
-- `compiles, behaves the same`: the output compiles and the binding error has no effect on behaviour (e.g. a stale qualifier
-  that still reaches the same declaration).
+- `compiles, behaves the same`: the output compiles and the bug has no effect on behaviour (e.g. a stale qualifier that
+  still reaches the same declaration).
 - `crash/refuses`: exception, error dialog, or the refactoring is rejected/unavailable.
 - `unclear`: anything else (wrong preview, unnecessary change, comment loss, unspecified).
 
