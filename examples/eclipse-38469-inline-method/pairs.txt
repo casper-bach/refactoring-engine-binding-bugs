@@ -1,0 +1,3 @@
+# The body of fred() (line 4) is inlined into the call Ad.this.fred() on line 10.
+name 4:super -> 10:super
+name 4:hashCode -> 10:hashCode

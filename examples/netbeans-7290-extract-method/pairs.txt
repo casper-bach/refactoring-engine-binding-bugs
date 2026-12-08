@@ -1,0 +1,11 @@
+# Lines 11-22 of calculate() were extracted into newMethod() (lines 16-27).
+# All uses of the local result moved with them; calculate() keeps an unused declaration.
+decl local variable result in ExtractMethodTest.calculate() -> local variable result in ExtractMethodTest.newMethod()
+name ExtractMethodTest.java:11:value -> ExtractMethodTest.java:16:value
+name ExtractMethodTest.java:13:result -> ExtractMethodTest.java:18:result
+name ExtractMethodTest.java:13:value -> ExtractMethodTest.java:18:value
+name ExtractMethodTest.java:16:result -> ExtractMethodTest.java:21:result
+name ExtractMethodTest.java:16:value -> ExtractMethodTest.java:21:value
+name ExtractMethodTest.java:19:result -> ExtractMethodTest.java:24:result
+name ExtractMethodTest.java:19:value -> ExtractMethodTest.java:24:value
+name ExtractMethodTest.java:22:result -> ExtractMethodTest.java:27:result

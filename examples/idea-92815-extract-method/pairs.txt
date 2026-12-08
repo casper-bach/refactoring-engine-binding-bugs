@@ -1,0 +1,11 @@
+# The if statement (lines 4-10) was extracted into doSomething (lines 8-14).
+# someCondition and array[0] became parameters: their names in the moved code are
+# paired with the arguments at the new call (line 4).
+name 4:someCondition -> 4:someCondition
+name 6:array -> 4:array
+name 6:System -> 10:System
+name 6:out -> 10:out
+name 6:println -> 10:println
+name 9:System -> 13:System
+name 9:out -> 13:out
+name 9:println -> 13:println

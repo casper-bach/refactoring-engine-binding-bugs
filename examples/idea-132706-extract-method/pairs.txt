@@ -1,0 +1,9 @@
+# Lines 9-15 of fool() were extracted into getPojo() (lines 20-26).
+# The local x is split in two (one in fool, one in getPojo), so its uses in the moved
+# lines have no single counterpart and are left uncompared.
+name 9:Pojo -> 20:Pojo
+name 9:things -> 20:things
+name 9:get -> 20:get
+name 11:it -> 22:it
+name 15:things -> 26:things
+name 15:remove -> 26:remove

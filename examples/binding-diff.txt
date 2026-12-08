@@ -1,0 +1,63 @@
+eclipse-100846-change-signature: 0 of 12 names compared refer to something else (0 paired in pairs.txt, 12 on unchanged lines), 1 of 1 methods override something else; not compared: 1 names before, 1 after
+  line 4 -> 4  `toString`  [override lost] MyList.toString(int) overrides nothing; before, MyList.toString() overrode java.util.AbstractCollection.toString()
+eclipse-149775-extract-superclass: 1 of 10 names compared refer to something else (2 paired in pairs.txt, 8 on unchanged lines), 0 of 2 methods override something else; not compared: 1 names before, 7 after
+  line 11 -> 15  `method`  [overriding method] now refers to Extracted.method(), not ExistingSuper.method()
+eclipse-149775-extract-superclass (correct version): 0 of 10 names compared refer to something else (2 paired in pairs-correct.txt, 8 on unchanged lines), 0 of 2 methods override something else; not compared: 1 names before, 7 after
+eclipse-24941-inline-method: 1 of 8 names compared refer to something else (1 paired in pairs.txt, 7 on unchanged lines), 0 of 0 methods override something else; not compared: 1 names before, 0 after
+  line 16 -> 12  `goo`  [other overload] now refers to Woo.goo(char), not Woo.goo(int)
+eclipse-24941-inline-method (correct version): 0 of 8 names compared refer to something else (1 paired in pairs-correct.txt, 7 on unchanged lines), 0 of 0 methods override something else; not compared: 1 names before, 0 after
+eclipse-38469-inline-method: 1 of 18 names compared refer to something else (2 paired in pairs.txt, 16 on unchanged lines), 0 of 3 methods override something else; not compared: 3 names before, 0 after
+  line 4 -> 10  `super`  [other object] `super` now means an instance of anonymous Ad in Ad.f(int), not of Ad
+eclipse-38469-inline-method (correct version): 0 of 18 names compared refer to something else (2 paired in pairs-correct.txt, 16 on unchanged lines), 0 of 3 methods override something else; not compared: 3 names before, 1 after
+eclipse-44419-inline-method: 0 of 16 names compared refer to something else (2 paired in pairs.txt, 14 on unchanged lines), 0 of 1 methods override something else; not compared: 1 names before, 0 after
+eclipse-525917-join-variable-declaration: 0 of 17 names compared refer to something else (4 paired in pairs.txt, 13 on unchanged lines), 0 of 1 methods override something else; not compared: 1 names before, 0 after
+eclipse-77438-pull-up: 0 of 16 names compared refer to something else (0 paired in pairs.txt, 16 on unchanged lines), 0 of 0 methods override something else; not compared: 0 names before, 0 after
+idea-104417-rename-field: 1 of 9 names compared refer to something else (0 paired in pairs.txt, 9 on unchanged lines), 0 of 0 methods override something else; not compared: 0 names before, 0 after
+  line 6 -> 6  `isEnabled`  [captured] now refers to parameter isEnabled of Bean.new Bean(boolean), not Bean.isEnabled
+idea-104417-rename-field (correct version): 0 of 9 names compared refer to something else (2 paired in pairs-correct.txt, 7 on unchanged lines), 0 of 0 methods override something else; not compared: 0 names before, 1 after
+idea-114908-move-members: 1 of 4 names compared refer to something else (3 paired in pairs.txt, 1 on unchanged lines), 0 of 1 methods override something else; not compared: 6 names before, 9 after
+  line 9 -> 12  `foo`  [captured] now refers to Baz.Bar.foo(), not Baz.foo()
+idea-114908-move-members (correct version): 0 of 7 names compared refer to something else (3 paired in pairs-correct.txt, 4 on unchanged lines), 0 of 1 methods override something else; not compared: 3 names before, 7 after
+idea-122014-extract-method: 1 of 36 names compared refer to something else (10 paired in pairs.txt, 26 on unchanged lines), 0 of 2 methods override something else; not compared: 0 names before, 2 after
+  line 14 -> 13  `setBackground`  [other object] same javax.swing.JComponent.setBackground(Color), but on A.this, not A.B.this
+idea-122014-extract-method (correct version): 0 of 36 names compared refer to something else (5 paired in pairs-correct.txt, 31 on unchanged lines), 0 of 2 methods override something else; not compared: 0 names before, 1 after
+idea-124385-anonymous-to-lambda: 1 of 14 names compared refer to something else (7 paired in pairs.txt, 7 on unchanged lines), 0 of 1 methods override something else; not compared: 2 names before, 0 after
+  line 11 -> 9  `data`  [name not updated] now refers to local variable data in Test.testLambdaConversionBug(), not local variable data1 in Test.testLambdaConversionBug()
+idea-124385-anonymous-to-lambda (correct version): 0 of 14 names compared refer to something else (7 paired in pairs-correct.txt, 7 on unchanged lines), 0 of 1 methods override something else; not compared: 2 names before, 0 after
+idea-125934-rename-field: 1 of 10 names compared refer to something else (0 paired in pairs.txt, 10 on unchanged lines), 0 of 2 methods override something else; not compared: 0 names before, 0 after
+  line 11 -> 11  `b`  [captured] now refers to A.b, not local variable b in B.main()
+idea-131261-invert-boolean: 0 of 10 names compared refer to something else (8 paired in pairs.txt, 2 on unchanged lines), 0 of 0 methods override something else; not compared: 0 names before, 0 after
+idea-132706-extract-method: 0 of 38 names compared refer to something else (6 paired in pairs.txt, 32 on unchanged lines), 0 of 1 methods override something else; not compared: 2 names before, 7 after
+idea-142350-change-signature: 0 of 5 names compared refer to something else (4 paired in pairs.txt, 1 on unchanged lines), 0 of 4 methods override something else; not compared: 0 names before, 2 after
+idea-144265-convert-to-instance-method: 1 of 14 names compared refer to something else (4 paired in pairs.txt, 10 on unchanged lines), 0 of 0 methods override something else; not compared: 3 names before, 1 after
+  line 6 -> 6  `bar`  [captured] now refers to parameter bar of Foo.setBar(String), not Foo.bar
+idea-144265-convert-to-instance-method (correct version): 0 of 14 names compared refer to something else (4 paired in pairs-correct.txt, 10 on unchanged lines), 0 of 0 methods override something else; not compared: 3 names before, 2 after
+idea-145795-inline-method: 0 of 5 names compared refer to something else (4 paired in pairs.txt, 1 on unchanged lines), 0 of 0 methods override something else; not compared: 5 names before, 0 after
+idea-151440-move-members: 2 of 15 names compared refer to something else (0 paired in pairs.txt, 15 on unchanged lines), 0 of 0 methods override something else; not compared: 0 names before, 0 after
+  line 12 -> 14  `important`  [captured] now refers to Two.important(), not One.important()
+  line 13 -> 15  `truth`  [captured] now refers to Two.truth, not One.truth
+idea-151440-move-members (correct version): 0 of 15 names compared refer to something else (5 paired in pairs-correct.txt, 10 on unchanged lines), 0 of 0 methods override something else; not compared: 0 names before, 2 after
+idea-151634-invert-boolean: 0 of 12 names compared refer to something else (4 paired in pairs.txt, 8 on unchanged lines), 0 of 0 methods override something else; not compared: 0 names before, 0 after
+idea-83831-rename-method: 1 of 11 names compared refer to something else (2 paired in pairs.txt, 9 on unchanged lines), 0 of 0 methods override something else; not compared: 0 names before, 1 after
+  line 13 -> 13  `foo2`  [other overload] now refers to RenameTest.foo2(Long), not RenameTest.foo2(Number)
+idea-83831-rename-method (correct version): 0 of 11 names compared refer to something else (2 paired in pairs-correct.txt, 9 on unchanged lines), 0 of 0 methods override something else; not compared: 0 names before, 1 after
+idea-92815-extract-method: 0 of 18 names compared refer to something else (8 paired in pairs.txt, 10 on unchanged lines), 0 of 1 methods override something else; not compared: 0 names before, 4 after
+idea-97777-extract-method: 1 of 41 names compared refer to something else (8 paired in pairs.txt, 33 on unchanged lines), 0 of 3 methods override something else; not compared: 0 names before, 8 after
+  line 19 -> 26  `myTest`  [other overload] now refers to Overloads.myTest(Collection, String, String), not Overloads.myTest(List, String, String)
+idea-97777-extract-method (correct version): 0 of 41 names compared refer to something else (4 paired in pairs-correct.txt, 37 on unchanged lines), 0 of 3 methods override something else; not compared: 0 names before, 7 after
+jdt-1360-inline-method: 0 of 18 names compared refer to something else (2 paired in pairs.txt, 16 on unchanged lines), 0 of 2 methods override something else; not compared: 1 names before, 0 after
+jdt-348-extract-variable: 0 of 24 names compared refer to something else (6 paired in pairs.txt, 18 on unchanged lines), 0 of 3 methods override something else; not compared: 0 names before, 3 after
+jdt-39-extract-variable: 0 of 25 names compared refer to something else (5 paired in pairs.txt, 20 on unchanged lines), 0 of 1 methods override something else; not compared: 0 names before, 2 after
+jdt-432-extract-variable: 0 of 27 names compared refer to something else (12 paired in pairs.txt, 15 on unchanged lines), 0 of 3 methods override something else; not compared: 0 names before, 4 after
+jdt-446-convert-to-conditional: 0 of 17 names compared refer to something else (8 paired in pairs.txt, 9 on unchanged lines), 0 of 0 methods override something else; not compared: 0 names before, 0 after
+netbeans-235564-rename-field: 1 of 14 names compared refer to something else (0 paired in pairs.txt, 14 on unchanged lines), 0 of 1 methods override something else; not compared: 0 names before, 0 after
+  line 9 -> 9  `x`  [captured] now refers to Foo.Inner.x, not Foo.x
+netbeans-235564-rename-field (correct version): 0 of 14 names compared refer to something else (2 paired in pairs-correct.txt, 12 on unchanged lines), 0 of 1 methods override something else; not compared: 0 names before, 2 after
+netbeans-7290-extract-method: 0 of 21 names compared refer to something else (8 paired in pairs.txt, 13 on unchanged lines), 0 of 1 methods override something else; not compared: 0 names before, 1 after
+netbeans-7294-extract-variable: 0 of 21 names compared refer to something else (15 paired in pairs.txt, 6 on unchanged lines), 0 of 1 methods override something else; not compared: 0 names before, 3 after
+netbeans-7297-inline-method: 0 of 15 names compared refer to something else (2 paired in pairs.txt, 13 on unchanged lines), 0 of 1 methods override something else; not compared: 2 names before, 0 after
+netbeans-7299-rename-field: 1 of 16 names compared refer to something else (0 paired in pairs.txt, 16 on unchanged lines), 0 of 2 methods override something else; not compared: 0 names before, 0 after
+  line 9 -> 9  `i`  [captured] now refers to B (local class in A.m()).i, not local variable i in A.m()
+netbeans-7301-rename-method: 1 of 9 names compared refer to something else (0 paired in pairs.txt, 9 on unchanged lines), 0 of 2 methods override something else; not compared: 0 names before, 4 after
+  line 9 -> 9  `k`  [captured] now refers to NewClass.B.k(), not NewClass.k()
+netbeans-7301-rename-method (correct version): 0 of 9 names compared refer to something else (1 paired in pairs-correct.txt, 8 on unchanged lines), 0 of 2 methods override something else; not compared: 0 names before, 6 after

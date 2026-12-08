@@ -1,0 +1,2 @@
+# Field j of the local class B is renamed to i.
+decl B (local class in A.m()).j -> B (local class in A.m()).i

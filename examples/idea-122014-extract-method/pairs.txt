@@ -1,0 +1,14 @@
+# The body of f() becomes the new method extracted(); g()'s identical body is replaced
+# by a call to it, as a duplicate. Both bodies correspond to extracted()'s body.
+decl local variable c in A.f() -> local variable c in A.extracted()
+decl local variable c in A.B.g() -> local variable c in A.extracted()
+name 7:Color#1 -> 12:Color#1
+name 7:Color#2 -> 12:Color#2
+name 7:RED -> 12:RED
+name 8:setBackground -> 13:setBackground
+name 8:c -> 13:c
+name 13:Color#1 -> 12:Color#1
+name 13:Color#2 -> 12:Color#2
+name 13:RED -> 12:RED
+name 14:setBackground -> 13:setBackground
+name 14:c -> 13:c

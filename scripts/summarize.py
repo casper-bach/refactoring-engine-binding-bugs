@@ -94,6 +94,11 @@ def main():
           pct((silent.binding_related == "yes").sum(), len(silent)))
     print(silent[silent.binding_related == "yes"].subcategory.value_counts().to_string())
 
+    print()
+    print("How the outcomes of the binding-related bugs were confirmed (column 'checked'):")
+    kind = yes.checked.str.replace(r" \(.*\)$", "", regex=True).replace("", "from the report text")
+    print(kind.value_counts().to_string())
+
     cc = pd.read_csv(root / "data" / "consistency_check.csv", keep_default_na=False)
     print()
     for col in ["binding", "subcategory", "outcome"]:

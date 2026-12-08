@@ -1,0 +1,5 @@
+# Extract Superclass moves method() from Subclass into the new class Extracted.
+decl Subclass.method() -> Extracted.method()
+# The call inside the moved method:
+name 11:super -> 15:this
+name 11:method -> 15:method

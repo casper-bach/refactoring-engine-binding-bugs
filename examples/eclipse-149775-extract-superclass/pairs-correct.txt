@@ -1,0 +1,3 @@
+decl Subclass.method() -> Extracted.method()
+name 11:super -> 15:super
+name 11:method -> 15:method

@@ -1,0 +1,4 @@
+# foo1 is renamed to foo2.
+decl RenameTest.foo1(Number) -> RenameTest.foo2(Number)
+name 13:foo1 -> 13:foo2
+name 13:n -> 13:n

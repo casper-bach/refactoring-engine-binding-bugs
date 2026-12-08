@@ -1,0 +1,3 @@
+# Field isVisible and parameter visible are both renamed to isEnabled.
+decl Bean.isVisible -> Bean.isEnabled
+decl parameter visible of Bean.new Bean(boolean) -> parameter isEnabled of Bean.new Bean(boolean)

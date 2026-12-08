@@ -1,0 +1,2 @@
+# Pull Up moved VALUE from A to Super.
+decl p1.A.VALUE -> p1.Super.VALUE

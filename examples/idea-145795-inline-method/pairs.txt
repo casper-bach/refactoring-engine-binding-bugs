@@ -1,0 +1,5 @@
+# The call to getString on line 6 was inlined.
+name 6:System -> 6:System
+name 6:out -> 6:out
+name 6:println -> 6:println
+name 6:x -> 6:x

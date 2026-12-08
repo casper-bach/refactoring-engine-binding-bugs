@@ -1,0 +1,14 @@
+# All three Lines[i] (lines 12, 13, 15) were replaced by one new variable,
+# initialized on line 12; all three are paired with that one expression.
+name 12:log -> 13:log
+name 12:warn -> 13:warn
+name 12:Lines -> 12:Lines
+name 12:i -> 12:i
+name 13:log -> 14:log
+name 13:warn -> 14:warn
+name 13:Lines -> 12:Lines
+name 13:i -> 12:i
+name 15:log -> 16:log
+name 15:warn -> 16:warn
+name 15:Lines -> 12:Lines
+name 15:i -> 12:i

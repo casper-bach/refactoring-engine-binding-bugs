@@ -1,0 +1,10 @@
+# The last call myTest(col, aa, bb) becomes the body of the new method extracted();
+# the first call is replaced by a call to it, as a duplicate. The arguments stay at the calls.
+name 19:myTest -> 26:myTest
+name 21:myTest -> 26:myTest
+name 19:list -> 20:list
+name 19:aa -> 20:aa
+name 19:bb -> 20:bb
+name 21:col -> 22:col
+name 21:aa -> 22:aa
+name 21:bb -> 22:bb

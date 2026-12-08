@@ -1,0 +1,2 @@
+decl NewClass.m() -> NewClass.k()
+name 9:m -> 9:k

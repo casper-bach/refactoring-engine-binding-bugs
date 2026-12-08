@@ -1,0 +1,6 @@
+# foo() and the nested class Bar move from Foo to Baz.
+decl Foo.foo() -> Baz.foo()
+decl Foo.Bar -> Baz.Bar
+name 9:foo -> 12:foo
+name 16:Bar -> 20:Bar
+name 16:foo -> 20:foo

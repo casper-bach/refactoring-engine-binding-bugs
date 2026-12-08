@@ -1,0 +1,5 @@
+# Only the last call is extracted; the first call is left as it was.
+name 21:myTest -> 26:myTest
+name 21:col -> 22:col
+name 21:aa -> 22:aa
+name 21:bb -> 22:bb

@@ -1,0 +1,2 @@
+# Change Method Signature added a parameter to toString().
+decl MyList.toString() -> MyList.toString(int)

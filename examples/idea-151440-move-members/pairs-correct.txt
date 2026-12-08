@@ -1,0 +1,7 @@
+decl Three.truth -> Two.truth
+decl Three.important() -> Two.important()
+name 12:important -> 14:important
+name 13:System -> 15:System
+name 13:out -> 15:out
+name 13:println -> 15:println
+name 13:truth -> 15:truth

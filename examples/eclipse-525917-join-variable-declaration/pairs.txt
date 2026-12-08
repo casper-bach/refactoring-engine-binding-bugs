@@ -1,0 +1,5 @@
+# The assignment in the if branch (line 8) was joined with the declaration (line 5).
+name WrongRefactoring.java:5:Object -> WrongRefactoring.java:5:Object
+name WrongRefactoring.java:7:x -> WrongRefactoring.java:7:x
+name WrongRefactoring.java:8:x -> WrongRefactoring.java:5:x
+name WrongRefactoring.java:8:toString -> WrongRefactoring.java:5:toString

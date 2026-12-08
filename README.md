@@ -55,84 +55,109 @@ Wang et al. designed their categories for the people who build refactoring engin
 
 > In how many of these bugs did the refactoring change what a name refers to, or leave it referring to nothing? And how many of those produce code that still compiles but behaves differently?
 
-This dimension runs across their root-cause categories rather than lining up with one of them. Of the 147 binding bugs, 103 have an entry in the dataset's root-cause column: 43 are labelled "AST rewrite issue", 22 "flow analysis issue", 19 as precondition checks that are too weak or too strong, 16 "incorrect type resolving", and 3 other causes.
+This dimension runs across their root-cause categories rather than lining up with one of them. Of the 157 binding bugs, 103 have an entry in the dataset's root-cause column: 42 are labelled "AST rewrite issue", 22 "flow analysis issue", 20 as precondition checks that are too weak or too strong, 16 "incorrect type resolving", and 3 other causes.
 
 ## Key findings
 
 | | |
 |---|---|
-| Bug reports we could read | **474** of 518 |
-| Bugs caused by name binding | **147 of 474 (31%)** |
-| …of which the output no longer compiles | 109 |
-| …of which the output **compiles and silently behaves differently** | **14** |
-| Share of bugs that produce wrong code (does not compile, or behaves differently) caused by binding | **123 of 260 (47%)** |
-| Binding bugs found in every engine | Eclipse JDT 58, IntelliJ IDEA 73, NetBeans 16 |
+| Bug reports we could read | **488** of 518 |
+| Bugs caused by name binding | **157 of 488 (32%)** |
+| …of which the output no longer compiles | 127 |
+| …of which the output **compiles and silently behaves differently** | **16** |
+| Share of bugs that produce wrong code (does not compile, or behaves differently) caused by binding | **143 of 279 (51%)** |
+| Binding bugs found in every engine | Eclipse JDT 57, IntelliJ IDEA 74, NetBeans 26 |
 
-Binding cuts across refactorings: move (39), rename (19), inline method (16), extract method (14), extract variable (10), pull up (9) and more.
+Binding cuts across refactorings: move (42), rename (23), inline method (16), extract method (15), extract variable (10), pull up (8) and more.
+
+Every bug whose output compiles and whose report gives enough code was run, and a [binding diff](#running-the-bugs-and-comparing-bindings) compared what each name refers to before and after. It finds the changed name or override in all 16 silent binding bugs, and none in any of the 16 non-binding ones.
 
 ## What "binding went wrong" means
 
-A refactoring preserves binding if every name in the output refers to the same declaration as in the input, or to its intended renamed counterpart. The 147 bugs break this in seven ways:
+A refactoring preserves binding if every name in the output refers to the same declaration as in the input, or to its intended renamed counterpart. The 157 bugs break this in seven ways:
 
 | Kind | Bugs | Example |
 |---|---|---|
-| Missing or wrong qualification/import | 41 | Moving constant `FOO` from `Constants` to `FooConstants` turns `case Constants.FOO:` in another class's `switch` into `case FOO:`, with no qualifier or import, so `FOO` no longer resolves. |
-| Reference no longer resolves | 39 | Extracting `list.get(i)` into a variable, replacing all occurrences, declares the variable before the loop that defines `i`, where `i` doesn't exist yet. |
+| Missing or wrong qualification/import | 45 | Moving constant `FOO` from `Constants` to `FooConstants` turns `case Constants.FOO:` in another class's `switch` into `case FOO:`, with no qualifier or import, so `FOO` no longer resolves. |
+| Reference no longer resolves | 44 | Extracting `list.get(i)` into a variable, replacing all occurrences, declares the variable before the loop that defines `i`, where `i` doesn't exist yet. |
 | Name capture, shadowing or conflict | 32 | A method has a local variable `b` and creates an anonymous subclass of `A` that calls `println(b)`. Renaming `A`'s field `a` to `b` makes that call print the inherited field instead of the local variable. |
-| Visibility/access | 14 | Moving a method to another class leaves it calling a `private` helper of its old class, which it can no longer access. |
-| Override introduced or lost | 10 | Adding a parameter to `toString()` silently stops it overriding `Object.toString()`. |
-| Overload resolution changed | 7 | `foo()` returns `'a'` as an `int`. Inlining it turns `goo(foo())` into `goo('a')`, which calls `goo(char)` instead of `goo(int)`. |
+| Visibility/access | 15 | Moving a method to another class leaves it calling a `private` helper of its old class, which it can no longer access. |
+| Override introduced or lost | 11 | Adding a parameter to `toString()` silently stops it overriding `Object.toString()`. |
+| Overload resolution changed | 6 | `foo()` returns `'a'` as an `int`. Inlining it turns `goo(foo())` into `goo('a')`, which calls `goo(char)` instead of `goo(int)`. |
 | Other (the engine resolved a name wrongly) | 4 | Renaming one local class `Dummy` also renames a different local class with the same name. |
 
-Most of these fail loudly: when a reference no longer resolves, the compiler rejects the result. **Name capture is the silent kind.** It accounts for 10 of the 14 binding bugs whose output compiles but behaves differently, because the name still resolves, just to the wrong declaration.
+Most of these fail loudly: when a reference no longer resolves, the compiler rejects the result. **Name capture is the silent kind.** It accounts for 11 of the 16 binding bugs whose output compiles but behaves differently, because the name still resolves, just to the wrong declaration.
 
-## Five bugs you can run
+## Running the bugs and comparing bindings
 
-[`examples/`](examples/) holds the before and after code from five bug reports. Each has, at most, a `main()` and a print statement added so the difference is visible. Run `examples/run_examples.sh` (JDK 11+):
+We looked at all 45 bugs whose output was labelled as compiling. Where the report gives enough code ([the rule](examples/README.md)), [`examples/`](examples/) holds the program before and after the refactoring: 33 bugs, 17 binding-related and 16 not. Run them with `examples/run_examples.sh` (JDK 11+).
 
-```
-eclipse-149775-extract-superclass   before: ExistingSuper.method  after: StackOverflowError
-eclipse-24941-inline-method         before: int                   after: char
-idea-114908-move-members            before: Foo.foo               after: StackOverflowError
-idea-125934-rename-field            before: 2                     after: 1
-idea-83831-rename-method            before: 1                     after: 2
-```
+Running a program shows *that* its behaviour changed, not *which* name caused it. The binding diff answers that: the Java compiler says what every name refers to before and after, and the diff lists each name that now refers to something else, and each method that now overrides something else. Which names correspond is written by hand, a few lines per example.
 
-| Bug | Refactoring | What happens |
+| Bugs whose output was labelled as compiling | Bugs | What the binding diff finds |
 |---|---|---|
-| [Eclipse 149775](https://bugs.eclipse.org/bugs/show_bug.cgi?id=149775) | Extract Superclass | `super.method()` becomes `this.method()`: the method calls itself. |
-| [Eclipse 24941](https://bugs.eclipse.org/bugs/show_bug.cgi?id=24941) | Inline Method | An implicit char→int conversion is lost and a different overload runs. |
-| [IDEA-114908](https://youtrack.jetbrains.com/issue/IDEA-114908) | Move Members | `Foo.foo()` becomes `foo()` inside a class that has its own `foo()`: infinite recursion. |
-| [IDEA-125934](https://youtrack.jetbrains.com/issue/IDEA-125934) | Rename Field | The renamed inherited field captures a local variable of the same name. |
-| [IDEA-83831](https://youtrack.jetbrains.com/issue/IDEA-83831) | Rename Method | The renamed method's call now resolves to an existing overload. |
+| Binding-related, behaves differently | 16 | The change the bug is about, in every one, and nothing else |
+| Binding-related, behaves the same (Eclipse 77438) | 1 | No change: the old qualifier `A.VALUE` still reaches the moved field |
+| Not binding-related | 16 | No change in any |
+| Output turned out not to compile | 4 | Not run; relabelled "does not compile" |
+| Not enough code in the report | 8 | Not run |
+
+The 16 silent binding bugs:
+
+| Bug | Refactoring | What happens | Output before → after | Diff finds |
+|---|---|---|---|---|
+| [Eclipse 149775](https://bugs.eclipse.org/bugs/show_bug.cgi?id=149775) | Extract Superclass | `super.method()` becomes `this.method()`: the method calls itself. | `ExistingSuper.method` → `StackOverflowError` | overriding method |
+| [Eclipse 24941](https://bugs.eclipse.org/bugs/show_bug.cgi?id=24941) | Inline Method | An implicit char→int conversion is lost and a different overload runs. | `int` → `char` | other overload |
+| [Eclipse 38469](https://bugs.eclipse.org/bugs/show_bug.cgi?id=38469) | Inline Method | `super.hashCode()` moves into an anonymous class, where `super` means a different object. | `outer object` → `anonymous object` | other object |
+| [Eclipse 100846](https://bugs.eclipse.org/bugs/show_bug.cgi?id=100846) | Change Method Signature | A parameter added to `toString()` ends the override; the output stays `[]` only because the method just calls `super`. | `[]` → `[]` | override lost |
+| [IDEA-104417](https://youtrack.jetbrains.com/issue/IDEA-104417) | Rename Field | Field and parameter get the same name, so `isEnabled = isEnabled` assigns the parameter to itself. | `true` → `false` | captured |
+| [IDEA-114908](https://youtrack.jetbrains.com/issue/IDEA-114908) | Move Members | `Foo.foo()` becomes `foo()` inside a class that has its own `foo()`: infinite recursion. | `Foo.foo` → `StackOverflowError` | captured |
+| [IDEA-122014](https://youtrack.jetbrains.com/issue/IDEA-122014)\* | Extract Method | Code in an inner class is replaced as a duplicate, but its `setBackground` meant the inner class. | `B turned red` → `A turned red` | other object |
+| [IDEA-124385](https://youtrack.jetbrains.com/issue/IDEA-124385) | Anonymous class to lambda | An inner variable is renamed, but a use still says `data`, which now means the outer one. | `1` → `0` | name not updated |
+| [IDEA-125934](https://youtrack.jetbrains.com/issue/IDEA-125934) | Rename Field | The renamed inherited field captures a local variable of the same name. | `2` → `1` | captured |
+| [IDEA-144265](https://youtrack.jetbrains.com/issue/IDEA-144265) | Convert to Instance Method | `foo.bar = bar` becomes `bar = bar`: the parameter shadows the field. | `x` → `null` | captured |
+| [IDEA-151440](https://youtrack.jetbrains.com/issue/IDEA-151440) | Move Members | Moved members hide inherited ones, so existing uses now reach them. | `1 true` → `2 false` | captured (2 names) |
+| [IDEA-83831](https://youtrack.jetbrains.com/issue/IDEA-83831) | Rename Method | The renamed method's call now resolves to an existing overload (the example at the top). | `1` → `2` | other overload |
+| [IDEA-97777](https://youtrack.jetbrains.com/issue/IDEA-97777)\* | Extract Method | A call to `myTest(List)`, replaced as a duplicate, now reaches `myTest(Collection)`. | `List Collection` → `Collection Collection` | other overload |
+| [NetBeans 235564](https://bz.apache.org/netbeans/show_bug.cgi?id=235564) | Rename Field | Renaming inner field `y` to `x` makes the `x` in `y = x + 1` mean the inner field. | `11` → `1` | captured |
+| [NetBeans 7299](https://github.com/apache/netbeans/issues/7299) | Rename Field | `j = i` becomes `i = i`: the renamed field shadows the local variable. | `1` → `0` | captured |
+| [NetBeans 7301](https://github.com/apache/netbeans/issues/7301) | Rename Method | A call to the outer `m()` becomes `k()`, which now means the inner class's own `k()`: infinite recursion. | `outer method` → `StackOverflowError` | captured |
+
+\* The report only says what the refactoring offers to do; we wrote out the result.
+
+All 16 outputs compile, so a compiler cannot catch these bugs; checking what each name refers to, and what each method overrides, catches every one. Thirteen examples also have a `correct/` version, the output a correct refactoring would give; it prints the same as before, and the diff finds no change. The full output is in [`examples/binding-diff.txt`](examples/binding-diff.txt); rerun it with `python3 scripts/binding_diff.py examples/` (JDK 17+). Details: [`METHOD.md`](METHOD.md), steps 9 and 11. To use the diff on your own code, see [`scripts/README.md`](scripts/README.md).
 
 ## What's in this repository
 
 | Path | Contents |
 |---|---|
-| [`data/classification.csv`](data/classification.csv) | One row per bug (518): link, our labels (binding-related, subcategory, outcome, refactoring type), and a one-sentence piece of evidence from the report. Wang et al.'s own labels are not copied here; the script reads them from their repository. |
+| [`data/classification.csv`](data/classification.csv) | One row per bug (518): link, our labels, a one-sentence piece of evidence, how the outcome was checked (`checked`) and where the text was read (`text_source`). Wang et al.'s labels are read from their repository, not copied. |
 | [`data/consistency_check.csv`](data/consistency_check.csv) | Labels from two passes over a random sample of 30 bugs. |
 | [`METHOD.md`](METHOD.md) | Classification criteria, process, and limitations. |
-| [`scripts/summarize.py`](scripts/summarize.py) | Recomputes every number in this README: from the CSV, plus Wang et al.'s labels (fetched from their repository at the pinned commit) for the two comparisons with their categories. |
-| [`examples/`](examples/) | The five runnable examples above. |
+| [`scripts/summarize.py`](scripts/summarize.py) | Recomputes every number in this README except the binding diff's, from the CSV and Wang et al.'s labels at the pinned commit. |
+| [`examples/`](examples/) | Runnable before-and-after code for 33 bugs (17 binding-related, 16 not), correct versions for 13, and the binding diff's output (see above). |
+| [`scripts/binding_diff.py`](scripts/binding_diff.py), [`scripts/BindingDump.java`](scripts/BindingDump.java) | The binding diff: lists the names that refer to a different declaration, and the methods that override something else, after a refactoring. How it works and how to use it: [`scripts/README.md`](scripts/README.md). |
 
 ## How this re-analysis was made
 
-All 474 labels come from a single AI model (Claude Opus 5.5) in one session. What that means for the results:
+All 488 labels come from one AI model (Claude Opus 5.5), applying the same written criteria between 3 and 8 December 2026. What that means for the results:
 
-- **Consistent with itself.** The consistency check re-labelled 30 bugs with the same model in the same session, with its first labels still in its working context. Agreement was 30/30 for binding-related and 29/30 for outcome, but this shows the criteria were applied consistently. It is not inter-rater reliability.
-- **Checked blind on a sample.** A stratified random sample of 20 bugs was also classified by hand, without seeing the labels, and the differences were reconciled by re-reading the reports. Wherever both sides gave a definite verdict on whether a bug is binding-related, they agree: no bug is binding-related for one and not for the other. The only two differences are bugs one side marked "unclear". See [`METHOD.md`](METHOD.md) for details.
-- **AI models can misread code or reports, and can state errors confidently.** Every label therefore has a link and a one-sentence piece of evidence, so it can be checked against the original report in a minute or two.
-- **The numbers are reproducible, the judgements are not mechanical.** `scripts/summarize.py` recomputes every count from the CSV. Another coder applying the same criteria may disagree on borderline cases; [`METHOD.md`](METHOD.md) lists the known ones.
+- **Consistent with itself.** Relabelling 30 bugs gave the same binding label 30/30 and the same outcome 29/30. That shows consistency, not inter-rater reliability ([`METHOD.md`](METHOD.md), step 4).
+- **Checked blind on a sample.** A human coder classified 20 bugs without seeing the labels. After re-reading, no bug is binding-related for one side and not for the other (step 6).
+- **Outcomes checked by running code.** Compiling and running the reports' code changed 11 labels of binding bugs (step 7) and 5 of other bugs (step 11).
+- **Binding labels checked by a tool, where the code allows.** See the table above. The 127 binding bugs whose output does not compile are not covered; their labels rest on the reports (step 11).
+- **Missed binding bugs looked for.** Seven reports labelled not binding-related quote a binding-type compiler message. All were re-read, and one was relabelled (step 10).
+- **AI models can misread, and can state errors confidently.** Every label has a link and a one-sentence piece of evidence, so it can be checked against the report in a minute or two.
+- **Reproducible numbers, judgement-based labels.** `scripts/summarize.py` recomputes every count from the CSV. Another coder may disagree on borderline cases; [`METHOD.md`](METHOD.md) lists the known ones.
 
 ## Limitations
 
-Please read [`METHOD.md`](METHOD.md) before reusing the numbers. Besides the points above:
+Please read [`METHOD.md`](METHOD.md) before reusing the numbers. The main points:
 
-- **44 reports could not be read.** 43 NetBeans Bugzilla reports are behind a login wall, and one Eclipse report (bug 50139) is listed without a link or text in the original dataset, while the Eclipse tracker was offline when we tried it. Each is marked `unreachable` in the CSV with its reason. Over all 518 bugs, the binding count lies between 147 and 216.
-- **"Behaves differently" is a lower bound.** We used that label only where the report says or shows that the output compiles. Twenty binding-related bugs have an unclear outcome.
-- **Our outcome labels and Wang et al.'s symptom labels answer different questions.** Their symptoms describe what happened during the refactoring, for example that the engine crashed or that the output did not compile. Our outcome describes only the program that comes out, as far as the report shows it. The two mostly agree, but for 19 of the 147 binding bugs they differ on whether the output compiles but behaves differently; for example, we label output that compiles and then overflows the stack at run time as "compiles, behaves differently". `scripts/summarize.py` lists these 19 bugs with both labels, reading Wang et al.'s from their repository.
-- **The text read was the original authors' snapshot.** For Eclipse and IntelliJ we read the report text in the original replication package, not the live trackers. The labels rest on the report text, without screenshots or attachments.
+- **30 reports could not be read**, 29 of them in the NetBeans Bugzilla archive, which now requires a login. Over all 518 bugs, the binding count lies between 157 and 212.
+- **"Behaves differently" is a lower bound.** We used it only where the report shows that the output compiles, or where we ran the code. Nine binding bugs still have an unclear outcome, seven of them engine-side problems such as false warnings.
+- **Our outcome is not Wang et al.'s symptom.** Our outcome describes the program that comes out; their symptom describes the whole refactoring, engine included. The two differ for 20 binding bugs; for example, output that compiles and then overflows the stack is "compiles, behaves differently" for us. `scripts/summarize.py` lists these 20 bugs with both labels.
+- **Report text only.** Labels rest on the report text; the CSV's `text_source` says where each was read, eight of them through a web-fetch tool that returns a summary. Screenshots were read for eight NetBeans issues; attachments were not examined.
 
 ## Contributing
 

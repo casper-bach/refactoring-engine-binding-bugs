@@ -1,0 +1,4 @@
+decl Bean.isVisible -> Bean.isEnabled
+decl parameter visible of Bean.new Bean(boolean) -> parameter isEnabled of Bean.new Bean(boolean)
+name 6:isVisible -> 6:isEnabled#1
+name 6:visible -> 6:isEnabled#2

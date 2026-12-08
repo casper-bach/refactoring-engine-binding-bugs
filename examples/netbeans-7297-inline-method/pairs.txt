@@ -1,0 +1,4 @@
+# The body of originalMethod (lines 5-6) was inlined into callerMethod (lines 5-6),
+# and originalMethod was removed.
+name OriginalClass.java:5:flag -> OriginalClass.java:5:flag
+name OriginalClass.java:6:notify -> OriginalClass.java:6:notify

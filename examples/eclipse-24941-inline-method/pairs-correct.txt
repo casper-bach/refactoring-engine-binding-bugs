@@ -1,0 +1,2 @@
+# foo() is inlined into the call goo(foo()).
+name 16:goo -> 12:goo

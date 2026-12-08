@@ -1,0 +1,7 @@
+# Both txt.length() calls (lines 4 and 7) were replaced by one new variable,
+# initialized on line 4; both are paired with that one call.
+name 4:txt#1 -> 5:txt
+name 4:txt#2 -> 4:txt
+name 4:length -> 4:length#2
+name 7:txt -> 4:txt
+name 7:length -> 4:length#2

@@ -1,0 +1,8 @@
+# Both calls foo("Format warning") (lines 12 and 13) were replaced by one new variable,
+# initialized on line 12; both are paired with that one call.
+name 12:log -> 13:log
+name 12:warn -> 13:warn
+name 12:foo -> 12:foo#2
+name 13:log -> 14:log
+name 13:warn -> 14:warn
+name 13:foo -> 12:foo#2

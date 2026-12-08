@@ -1,0 +1,2 @@
+# Inner's field y is renamed to x.
+decl Foo.Inner.y -> Foo.Inner.x

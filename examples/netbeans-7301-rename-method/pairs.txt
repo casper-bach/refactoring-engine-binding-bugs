@@ -1,0 +1,2 @@
+# The outer class's method m() is renamed to k().
+decl NewClass.m() -> NewClass.k()

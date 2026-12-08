@@ -1,0 +1,7 @@
+# Only f()'s body is extracted; g() is left as it was.
+decl local variable c in A.f() -> local variable c in A.extracted()
+name 7:Color#1 -> 12:Color#1
+name 7:Color#2 -> 12:Color#2
+name 7:RED -> 12:RED
+name 8:setBackground -> 13:setBackground
+name 8:c -> 13:c

@@ -1,0 +1,10 @@
+# Invert Boolean renamed b to d and negated its uses.
+decl parameter b of Main.foo(int, boolean) -> parameter d of Main.foo(int, boolean)
+name 3:System -> 3:System
+name 3:out -> 3:out
+name 3:println -> 3:println
+name 3:b -> 3:d
+name 5:foo -> 5:foo
+name 5:i -> 5:i
+name 5:b -> 5:d
+name 10:foo -> 10:foo

@@ -1,0 +1,6 @@
+# setBar(Foo foo, String bar) becomes the instance method setBar(String bar); foo becomes this.
+decl Foo.setBar(Foo, String) -> Foo.setBar(String)
+name 6:bar#1 -> 6:bar#1
+name 6:bar#2 -> 6:bar#2
+name 11:setBar -> 11:setBar
+name 11:f -> 11:f

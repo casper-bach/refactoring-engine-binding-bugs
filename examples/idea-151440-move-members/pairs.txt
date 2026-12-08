@@ -1,0 +1,3 @@
+# important() and truth move from Three to Two. The lines in Two() are unchanged.
+decl Three.truth -> Two.truth
+decl Three.important() -> Two.important()

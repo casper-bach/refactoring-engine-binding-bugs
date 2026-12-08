@@ -1,0 +1,3 @@
+# The body of getValue (line 5) was inlined into the initializer of fValue1 (line 2).
+name 5:System -> 2:System
+name 5:currentTimeMillis -> 2:currentTimeMillis

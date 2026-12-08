@@ -1,0 +1,9 @@
+# The anonymous Runnable becomes a lambda; its inner variable data is renamed to data1.
+decl local variable data in anonymous Runnable in Test.testLambdaConversionBug().run() -> local variable data1 in Test.testLambdaConversionBug()
+name 6:Runnable#1 -> 6:Runnable
+name 10:Integer -> 8:Integer
+name 11:System -> 9:System
+name 11:out -> 9:out
+name 11:println -> 9:println
+name 11:data -> 9:data1
+name 11:longValue -> 9:longValue

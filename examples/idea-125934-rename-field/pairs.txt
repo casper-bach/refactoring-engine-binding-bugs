@@ -1,0 +1,2 @@
+# Field a of class A is renamed to b.
+decl A.a -> A.b

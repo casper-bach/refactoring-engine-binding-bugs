@@ -1,0 +1,17 @@
+# All three arrs[a] (lines 6, 8, 10) were replaced by one new variable,
+# initialized on line 5; all three are paired with that one expression.
+name OriginalClass.java:6:System -> OriginalClass.java:7:System
+name OriginalClass.java:6:out -> OriginalClass.java:7:out
+name OriginalClass.java:6:println -> OriginalClass.java:7:println
+name OriginalClass.java:6:arrs -> OriginalClass.java:5:arrs
+name OriginalClass.java:6:a -> OriginalClass.java:5:a
+name OriginalClass.java:8:System -> OriginalClass.java:9:System
+name OriginalClass.java:8:out -> OriginalClass.java:9:out
+name OriginalClass.java:8:println -> OriginalClass.java:9:println
+name OriginalClass.java:8:arrs -> OriginalClass.java:5:arrs
+name OriginalClass.java:8:a -> OriginalClass.java:5:a
+name OriginalClass.java:10:System -> OriginalClass.java:11:System
+name OriginalClass.java:10:out -> OriginalClass.java:11:out
+name OriginalClass.java:10:println -> OriginalClass.java:11:println
+name OriginalClass.java:10:arrs -> OriginalClass.java:5:arrs
+name OriginalClass.java:10:a -> OriginalClass.java:5:a

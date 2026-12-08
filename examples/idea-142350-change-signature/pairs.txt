@@ -1,0 +1,9 @@
+# Change Signature added a parameter to foo() and, by propagation, to bar().
+decl A.foo() -> A.foo(int)
+decl A.bar() -> A.bar(int)
+decl B.foo() -> B.foo(int)
+decl B.bar() -> B.bar(int)
+name 7:foo -> 7:foo
+name 17:foo -> 17:foo
+name 18:super -> 18:super
+name 18:foo -> 18:foo
