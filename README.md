@@ -59,8 +59,6 @@ This dimension runs across their root-cause categories rather than lining up wit
 
 ## Key findings
 
-| | |
-|---|---|
 | Bug reports we could read | **488** of 518 |
 | Bugs caused by name binding | **157 of 488 (32%)** |
 | …of which the output no longer compiles | 127 |
