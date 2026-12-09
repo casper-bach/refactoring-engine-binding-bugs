@@ -145,7 +145,7 @@ All 16 outputs compile, so a compiler cannot catch these bugs; checking what eac
 All 488 labels come from one AI model (Claude Opus 5.5), applying the same written criteria between 3 and 8 December 2026. What that means for the results:
 
 - **Consistent with itself.** Relabelling 30 bugs gave the same binding label 30/30 and the same outcome 29/30. That shows consistency, not inter-rater reliability ([`METHOD.md`](METHOD.md), step 4).
-- **Checked blind on a sample.** A human coder classified 20 bugs without seeing the labels. After re-reading, no bug is binding-related for one side and not for the other (step 6).
+- **Checked blind on two samples.** A human coder labelled 40 bugs in two rounds without seeing our labels. After re-reading, the two agree on 36 of 40. In the other 4, one side says "unclear", so no bug is binding-related for one side and not for the other (step 6).
 - **Outcomes checked by running code.** Compiling and running the reports' code changed 11 labels of binding bugs (step 7) and 5 of other bugs (step 11).
 - **Binding labels checked by a tool, where the code allows.** See the table above. The 127 binding bugs whose output does not compile are not covered; their labels rest on the reports (step 11).
 - **Missed binding bugs looked for.** Seven reports labelled not binding-related quote a binding-type compiler message. All were re-read, and one was relabelled (step 10).
@@ -156,7 +156,7 @@ All 488 labels come from one AI model (Claude Opus 5.5), applying the same writt
 
 Please read [`METHOD.md`](METHOD.md) before reusing the numbers. The main points:
 
-- **30 reports could not be read**, 29 of them in the NetBeans Bugzilla archive, which now requires a login. Over all 518 bugs, the binding count lies between 157 and 212.
+- **30 reports could not be read**, 29 of them in the NetBeans Bugzilla archive, which now requires a login. Over all 518 bugs, the binding count lies between 157 and 213.
 - **"Behaves differently" is a lower bound.** We used it only where the report shows that the output compiles, or where we ran the code. Nine binding bugs still have an unclear outcome, seven of them engine-side problems such as false warnings.
 - **Our outcome is not Wang et al.'s symptom.** Our outcome describes the program that comes out; their symptom describes the whole refactoring, engine included. The two differ for 20 binding bugs; for example, output that compiles and then overflows the stack is "compiles, behaves differently" for us. `scripts/summarize.py` lists these 20 bugs with both labels.
 - **Report text only.** Labels rest on the report text; the CSV's `text_source` says where each was read, eight of them through a web-fetch tool that returns a summary. Screenshots were read for eight NetBeans issues; attachments were not examined.
